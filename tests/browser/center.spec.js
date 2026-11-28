@@ -293,14 +293,19 @@ test('fluid navigation reveals its rounded shape and name together without a fly
 test('fluid navigation can reopen during exit without losing the detail view', async ({ page, center }) => {
   await openCenter(page, center);
   await page.locator('.product-link').first().click();
+  await expect(page.locator('#journalBackLink')).toBeVisible();
   await expect.poll(() => page.evaluate(() => DashboardNavigation.inspect().transitioning)).toBe(false);
-  const result = await page.evaluate(async () => {
+  const result = await page.evaluate(() => {
     const navigation = document.querySelector('.topbar > .navline');
     document.querySelector('#journalBackLink').click();
-    await new Promise(resolve => setTimeout(resolve, 90));
-    const path = navigation.querySelector('.navigation-fluid-surface path');
+    const path = navigation?.querySelector('.navigation-fluid-surface path');
+    const animation = path?.getAnimations()[0];
+    const link = document.querySelector('.product-link');
+    if (!path || !animation || !link) throw new Error('Exit animation did not start');
+    animation.pause();
+    animation.currentTime = 90;
     const before = getComputedStyle(path).d;
-    document.querySelector('.product-link').click();
+    link.click();
     return { before, after: getComputedStyle(path).d };
   });
   expect(result.after).toBe(result.before);

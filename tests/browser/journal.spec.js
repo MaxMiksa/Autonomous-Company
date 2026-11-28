@@ -612,7 +612,7 @@ test("unnamed projects use a preset title in the workspace tab", async ({ page, 
   const data = (await (await page.request.get(journal.apiUrl)).json()).data;
   data.project = { ...data.project, displayName: '', name: '' };
   data.entry = null;
-  await page.route('**/api/center/v1/entries/*/journal?*', route => route.fulfill({ json: envelope(data) }));
+  await page.route('**/api/center/v1/entries/*/journal?*', route => route.fulfill({ json: envelope({ ...data, language: 'zh-CN', languageState: null }) }));
   await page.goto(journal.detailUrl);
   await expect(page.locator('#workspaceProjectName')).toHaveText('未命名项目');
 });
