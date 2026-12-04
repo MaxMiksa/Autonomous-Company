@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       hono:
-        specifier: ^4.6.0
-        version: 4.13.22
+        specifier: ^4.13.23
+        version: 4.13.23
       workers-og:
         specifier: ^0.0.27
         version: 0.0.27
@@ -631,8 +631,8 @@ packages:
     resolution: {integrity: sha512-Ox1pJVrDCyGHMG9CFg1tmrRUMRPRsAWYc/PinY0XzJU4K7y7vjNoLKIQ7BR5UJMCxNN8EM1MNDmHWA/B3aZUuw==}
     engines: {node: '>=6'}
 
-  hono@4.13.22:
-    resolution: {integrity: sha512-wncKd5/40Pj8grx0RZ2fgNIicFEmVFwIHT5UFLTnphR8I6AQWFf9c2JoM6ZJ9g8y4pMzg3sNlCVNe0m2Yclg0Q==}
+  hono@4.13.23:
+    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
     engines: {node: '>=16.9.0'}
 
   is-arrayish@0.3.4:
@@ -1103,7 +1103,7 @@ snapshots:
 
   hex-rgb@4.3.0: {}
 
-  hono@4.13.22: {}
+  hono@4.13.23: {}
 
   is-arrayish@0.3.4:
     optional: true
