@@ -1,6 +1,8 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banners/autonomous-company-hero.png" alt="Autonomous Company — An AI company framework for continuous autonomous work" width="100%" />
+</p>
 
-# Autonomous Company
+<div align="center">
 
 Autonomous Company was formerly Auto-Company. For existing installations, follow [the one-time v3 migration guide](docs/rename-migration.md) before starting.
 

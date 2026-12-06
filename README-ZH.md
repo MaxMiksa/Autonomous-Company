@@ -1,6 +1,8 @@
-<div align="center">
+<p align="center">
+  <img src="assets/banners/autonomous-company-hero.png" alt="Autonomous Company — 支持持续自主工作的 AI 公司框架" width="100%" />
+</p>
 
-# Autonomous Company
+<div align="center">
 
 Autonomous Company（自主公司）原名 Auto-Company。已有安装请先完成 [v3 一次性迁移](docs/rename-migration.md)，再启动。
 
