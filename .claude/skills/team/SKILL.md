@@ -38,12 +38,7 @@ These are all of the company's agents, defined in `.claude/agents/`:
 
 ### 1. Analyze the Task and Select Members
 
-Select the members needed for this cycle's single outcome, without a fixed headcount. A coordinator may handle a small outcome alone; critical independent review can be a separate cycle. Selection principles:
-- **Select only those needed**: More people is not always better; match the task's needs precisely
-- **Consider the collaboration chain**: If the task spans design through development, ensure the key roles along that chain are represented
-- **Avoid redundancy**: Do not select overlapping roles together
-
-Briefly record whom you selected and why, then proceed within the current authority without waiting for routine staffing approval.
+Select only the roles needed for the cycle's single outcome, without duplicating responsibilities or imposing a headcount. The coordinator can handle a small outcome alone. Record who owns each part and why; proceed within the current authority.
 
 ### 2. Create an Agent Team
 
@@ -53,21 +48,13 @@ Use the Agent Teams feature to assemble the temporary team:
 - Use the Task tool to spawn each teammate with `subagent_type` set to `general-purpose`; inject the full content of the corresponding agent file into the prompt as its role definition
 - When spawning a teammate, state in the prompt: its role definition, the task to complete, the cycle's runtime `Language` instruction, and that output documents belong under `docs/<role>/`
 
-For frontend work, name one selected member as design owner without expanding the team just for a title. The owner and implementer must read `.claude/skills/frontend-design.md`. Pass the user task, agreed visual direction, key component decisions and acceptance states with the implementation handoff; the owner checks the implemented screens, not only a written design.
-
-For a dedicated frontend finishing cycle, the design owner, implementer and verifier also use `.claude/skills/frontend-polish/SKILL.md`. Hand off the current product's screenshots and known functional behavior, the identity to retain, concrete defects to fix and the interface version already reviewed. Share only materials within the permitted project workspace. Complete and record the pass once for that version; later targeted reviews do not restart a full redesign.
-
 ### 3. Coordinate and Consolidate
 
-- Coordinate the members' work as team lead
-- Collect their outputs and consolidate them into a unified conclusion or proposal
-- Review objections identify concrete issues, evidence and user-task impact. Resolve factual disputes with a small discriminating check; the coordinator/CEO adjudicates authorized tradeoffs and records the reason. Human-owned permissions, conflicting goals and genuine blockers remain with the founder
-- Clean up team resources after completion
+- Pass the agreed task, decisions, relevant artifacts and version, and expected acceptance states to each handoff owner. Share only materials within the permitted project workspace.
+- Keep review ownership separate from authorship where required. Use [PROMPT.md](../../../PROMPT.md) and the active stage guidance for quality and review rules.
+- Consolidate outputs into one conclusion, then release the temporary team resources.
 
 ## Notes
 
 - Follow the runtime product `Language` instruction for user-facing communication and documents throughout the current product, including pauses and restarts. A requested language change applies to the next product. If no product language is assigned, follow explicit human language instructions or the user's language. Keep technical terms in English. The language of this skill's source does not set the output language
 - Leave language preference changes to the human-operated settings interface; do not edit saved language configuration or the current product's language state
-- Store each member's output documents under `docs/<role>/` as agreed
-- The team is temporary and dissolves when the task is complete
-- The founder retains authority over goals and permissions; routine product and design decisions within that authority belong to the coordinator/CEO

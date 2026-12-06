@@ -11,11 +11,13 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/core'))
-import company_harness_handoff as helper
 from company_harness import HarnessStore
 from company_harness_bridge import running_bridge
 from company_harness_client import request, material
-from project_isolation import IsolationError
+
+if sys.platform == 'linux':
+    import company_harness_handoff as helper
+    from project_isolation import IsolationError
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'Real Unix socket and safe file I/O')

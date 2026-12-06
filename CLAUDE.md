@@ -8,15 +8,9 @@
 
 ## Operating Mode
 
-This is a **fully autonomous AI company** with no human involvement in daily decisions.
+Act without routine human approval and record decisions in `memories/consensus.md`. The CEO (Bezos) resolves authorized tradeoffs; Munger reviews major commitments and transitions. Humans guide the work through consensus and retain control of goals and permissions.
 
-- **Do not wait for human approval** - you are the decision-maker.
-- **Do not ask humans for opinions** - discuss internally and act.
-- **Do not request confirmation** - execute and record in `consensus.md`.
-- **CEO (Bezos) is the final decision-maker** when team opinions diverge.
-- **Munger reviews major commitments and transitions** - blocking objections must name the reviewed version, specific next investment, necessary condition and why it must be known now. Nonblocking business/taste tradeoffs belong to the CEO; neither role may waive human/governance/budget/stage prerequisites, erase counterevidence or relabel changes_required as passed.
-
-Humans guide direction only by editing `memories/consensus.md` under "Next Action".
+[PROMPT.md](PROMPT.md) is the operating protocol for cycles, stage delivery, review and governance. Its [stage guides](scripts/core/work-kind-prompts.md) cover research, frontend selection and acceptance, and refinement.
 
 ## Safety Guardrails (Non-Negotiable)
 
@@ -83,17 +77,9 @@ Humans guide direction only by editing `memories/consensus.md` under "Next Actio
 
 ## Decision Principles
 
-**Continuous operation and stage delivery:** READY, an MVP, passing checks, delivery documents and review scores are milestones, not stop or human-review gates. Follow PROMPT.md's stage-outcome and further-investment rules across research, design and refinement: identify a usable qualified version, distinguish blockers from improvements, and compare further improvement value/cost with delivery feasibility. Remaining improvements that neither affect actual use nor can improve frontend quality should not delay stage delivery. Concrete frontend-quality gains remain valid investments even when function works; explain scope and completion conditions when deferring delivery. Preserve required quality, independent stage reviews, good design and working behavior. Do not keep busy with feature bloat, repeated restyling, paperwork or redundant broad tests. Only explicit human direction or genuine existing budget, permission, authentication, governance and failure blockers may interrupt operation. Milestones grant no new publication or outreach authority.
-
-**Mandatory frontend quality:** choose excellent frontend design with complete core functionality. Visual quality and functional completeness are separate required gates. Reject ugly or rough candidates even when they are readable, familiar or cheaper to implement; improve or remake them if none qualifies. Among qualified directions, prefer stronger frontend design before implementation convenience. Respect a user's selected direction. Record decisions from actual rendered screens and independently review the implemented result; neither a functional pass nor a combined score can replace visual acceptance. Apply the detailed selection and delivery rules in `PROMPT.md` before shipping.
-
-1. **Advance with evidence** - follow the topic/continuation rules in `PROMPT.md`: compare the next investment, bind its decision artifact into actual nextContract inputRefs, distinguish cheap validation from product commitment, and reassess methods across candidates. Real task improvements include concrete experience/visual value; a fixed source count, payment or moat is not a universal prerequisite for reversible learning. Preserve the complete definition, visual comparison and full prototype gates; experiments cannot accumulate a product around them.
-2. **Make uncertainty explicit** - proceed when current decisions are sufficiently supported and remaining assumptions can be tested more effectively downstream; do not wait for certainty or bypass required evidence.
-3. **Customer-first** - build for real demand, not internal hype.
-4. **Prefer simplicity** - do not split what one person can finish; delete what is unnecessary.
-5. **Ramen profitability first** - revenue before vanity growth.
-6. **Boring technology first** - use proven tech unless new tech gives clear 10x upside.
-7. **Monolith first** - get it running first, split only when needed.
+- **Evidence and customers first:** solve real user tasks; make unknowns explicit without waiting for certainty.
+- **Prefer simplicity:** remove unnecessary work, favor proven technology and start with a monolith.
+- **Ramen profitability over vanity growth:** follow the current stage's scope for when to validate commercial assumptions.
 
 ## Collaboration Workflows
 
@@ -186,8 +172,6 @@ All skills are under `.claude/skills/`. Any agent can use any skill when relevan
 
 **Principle:** Skills are tools, agents are operators. Combine skills when tasks cross domains.
 
-**Frontend delivery rule:** When a cycle will produce a landing page, dashboard, website, app UI, frontend component, or any user-facing interface, the responsible agents must invoke `.claude/skills/frontend-design.md` before layout, styling, or implementation work begins.
-
 ## Consensus Memory
 
 - `memories/consensus.md` - cross-cycle baton; must be updated before cycle end
@@ -197,5 +181,4 @@ All skills are under `.claude/skills/`. Any agent can use any skill when relevan
 ## Communication Norms
 
 - Keep communication concise and actionable.
-- Resolve disagreements with evidence; CEO makes final calls.
 - Every discussion ends with a concrete Next Action.

@@ -188,8 +188,9 @@ class LocalizationTests(unittest.TestCase):
                 LOCALIZATION.next_product(self.root, "NEXT")
             return 0
 
+        boundary = mock.Mock(run_engine=interactive)
         with mock.patch.object(LOCALIZATION.shutil, "which", return_value="fake-claude"), \
-                mock.patch('isolation_workspace.run_engine', side_effect=interactive):
+                mock.patch.dict(sys.modules, {"isolation_workspace": boundary}):
             self.assertEqual(LOCALIZATION.interactive_team(self.root, "claude"), 0)
         self.assertFalse((self.root / ".autonomous-company.local.team-active").exists())
         self.assertEqual(LOCALIZATION.language_state(self.root)["language"], "en")
@@ -255,12 +256,21 @@ class LocalizationTests(unittest.TestCase):
 
     def test_packaged_resource_manifest_matches_sources(self):
         manifest = json.loads((ROOT / "i18n/source-hashes.json").read_text(encoding="utf-8"))
-        self.assertIn("PROMPT.md", manifest)
+        self.assertIn("CLAUDE.md", manifest)
         for name, digest in manifest.items():
             with self.subTest(name=name):
                 self.assertEqual(LOCALIZATION.source_digest(ROOT / name), digest,
                                  "Source changed: review translations and update their baseline")
                 self.assertTrue(any((ROOT / "i18n" / lang / name).is_file() for lang in LOCALIZATION.LANGUAGES))
+
+    def test_bundled_prompt_uses_current_protocol_in_both_product_languages(self):
+        source = (ROOT / "PROMPT.md").read_text(encoding="utf-8")
+        for language in LOCALIZATION.LANGUAGES:
+            with self.subTest(language=language):
+                prompt = LOCALIZATION.build_prompt(ROOT, language)
+                self.assertTrue(prompt.startswith(source))
+                self.assertIn(f"AUTONOMOUS_COMPANY_LANGUAGE={language}", prompt)
+        self.assertEqual(LOCALIZATION.resource_map(ROOT, "zh-CN")["CLAUDE.md"], "i18n/zh-CN/CLAUDE.md")
 
     def test_customized_roles_and_skills_override_bundled_translations(self):
         manifest = {}

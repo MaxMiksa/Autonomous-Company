@@ -30,6 +30,41 @@ from product_identity import atomic_write, cycle_projection, read_state, safe_pa
 from usage_lib import append_cycle_record, begin_cycle, build_cycle_record, check_budget, load_budget_config
 
 
+STAGE_GUIDES = {
+    "objective_selection": ("Objective selection",),
+    "research": ("Research", "Validation"),
+    "validation": ("Validation", "Frontend acceptance"),
+    "direction": ("Direction",),
+    "definition": ("Definition and experience",),
+    "experience": ("Definition and experience",),
+    "visual_exploration": ("Frontend design", "Visual exploration"),
+    "prototype": ("Frontend design", "Prototype"),
+    "implementation": ("Frontend design", "Frontend acceptance", "Product media"),
+    "refinement": ("Frontend design", "Refinement", "Frontend acceptance"),
+    "delivery": ("Frontend acceptance", "Product media"),
+    "review": ("Review",),
+}
+
+
+def stage_prompt(contract, *, recovery=False):
+    # Recovery can collect existing work, never run the business stage again.
+    if recovery:
+        return ""
+    kind = contract.get("workKind")
+    if kind == "revision":
+        from company_harness_quality import PRODUCER_FOR_ARTIFACT
+        kind = PRODUCER_FOR_ARTIFACT.get(contract.get("revisesKind"))
+    titles = STAGE_GUIDES.get(kind, ())
+    if not titles:
+        return ""
+    source = Path(__file__).with_name("work-kind-prompts.md").read_text(encoding="utf-8")
+    parts = re.split(r"^## (.+)\n", source, flags=re.MULTILINE)
+    sections = dict(zip(parts[1::2], parts[2::2]))
+    return "\n\n## Stage guidance\n\n" + "\n\n".join(
+        f"### {title}\n\n{sections[title].strip()}" for title in titles
+    )
+
+
 def now():
     return datetime.now().astimezone().isoformat()
 
@@ -284,6 +319,7 @@ def begin_prepared_attempt(store, root, cycle_id, cycle, limits, directory):
     seconds = math.floor(timer['limitSeconds'] - consumed)
     if reliable != 'reliable' or seconds < 1:
         raise HarnessError('BUDGET_EXHAUSTED')
+    stage_guidance = stage_prompt(cycle["contract"], recovery=bool(recovery))
     owner = ownership(root)
     attempt_id = "attempt-" + secrets.token_hex(16)
     check_budget(ledger, budget_config=config, pause_path=pause, target_date=datetime.now().date())
@@ -360,6 +396,7 @@ def begin_prepared_attempt(store, root, cycle_id, cycle, limits, directory):
         else:
             prompt += "\nNORMAL EXECUTION: put transient --payload JSON in logs/ and the --handoff nextContract JSON in docs/ (for example docs/harness/next-contract.json). "
             prompt += "Do not use .company-harness-protocol/ during normal execution; that collection route is reserved for recovery."
+        prompt += stage_guidance
         write_fact(host_path(root, attempt_id + ".prompt.json"), {"prompt": prompt})
     except BaseException:
         for suffix in (".json", ".launch.json", ".prompt.json"):

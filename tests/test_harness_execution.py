@@ -18,9 +18,42 @@ sys.path.insert(0, str(ROOT / "scripts/core"))
 from company_harness import HarnessError, HarnessStore
 from company_harness_bridge import MAX_REQUEST, running_bridge
 from company_harness_client import request
+from company_harness_contract import ARTIFACTS
 import company_harness_runner as runner
 from product_identity import reserve_cycle
 from usage_lib import read_usage_records
+
+
+class StagePromptTests(unittest.TestCase):
+    def test_normal_cycles_include_relevant_guides_only(self):
+        for kind, expected in {
+            "objective_selection": ["Objective selection"],
+            "research": ["Research", "Validation"],
+            "validation": ["Validation", "Frontend acceptance"],
+            "direction": ["Direction"],
+            "definition": ["Definition and experience"],
+            "experience": ["Definition and experience"],
+            "visual_exploration": ["Frontend design", "Visual exploration"],
+            "prototype": ["Frontend design", "Prototype"],
+            "implementation": ["Frontend design", "Frontend acceptance", "Product media"],
+            "refinement": ["Frontend design", "Refinement", "Frontend acceptance"],
+            "delivery": ["Frontend acceptance", "Product media"],
+            "review": ["Review"],
+        }.items():
+            with self.subTest(kind=kind):
+                prompt = runner.stage_prompt({"workKind": kind})
+                self.assertEqual(
+                    [line[4:] for line in prompt.splitlines() if line.startswith("### ")], expected
+                )
+        self.assertEqual(set(runner.STAGE_GUIDES), set(ARTIFACTS))
+
+    def test_revision_uses_the_revised_artifact_and_recovery_has_no_stage_guide(self):
+        contract = {"workKind": "revision", "revisesKind": "visual_direction"}
+        self.assertEqual(runner.stage_prompt(contract),
+                         runner.stage_prompt({"workKind": "visual_exploration"}))
+        for work in (contract, {"workKind": "research"}, {"workKind": "refinement"}):
+            with self.subTest(work=work):
+                self.assertEqual(runner.stage_prompt(work, recovery=True), "")
 
 
 @unittest.skipUnless(sys.platform == "linux", "Unix socket execution domain")
@@ -2010,6 +2043,10 @@ class AntiSpinAndTopicTests(unittest.TestCase):
         self.assertIn("Current progression & anti-spin state:", prompt)
         self.assertIn("ANTI-SPIN ADVISORY: STAGNATION (warning)", prompt)
         self.assertIn("Compare 2-3 bounded feasible candidates", prompt)
+        self.assertIn("### Research\n", prompt)
+        self.assertIn("Compare 2–3 concrete candidates", prompt)
+        self.assertNotIn("### Visual exploration", prompt)
+        self.assertNotIn("frontend-polish/SKILL.md", prompt)
 
     def test_auto_loop_harness_default_interval_is_5_and_honors_override(self):
         script = (ROOT / "scripts/core/auto-loop.sh").read_text(encoding="utf-8")
