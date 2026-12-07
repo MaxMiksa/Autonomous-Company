@@ -628,10 +628,8 @@ window.DashboardNavigation.register('center', (view) => {
     const summary = clear($("capacitySummary"));
     if (state.loading || unconfirmed) summary.textContent = message(state.loading ? "loading" : "runtimeUnconfirmed");
     else for (const [key, value] of [["capacityRunning", counts.running], ["capacityWaiting", state.summary?.queuedCount ?? counts.queued], ["capacityLimit", state.summary?.maxConcurrentProjects === null ? message("unlimited") : state.summary?.maxConcurrentProjects ?? "—"]]) {
-      const row = element("span", "capacity-line");
-      row.append(element("span", "capacity-label", message(key)),
-        element("span", `count-badge capacity-value${typeof value === "number" ? "" : " capacity-value-text"}`, String(value)));
-      summary.append(row);
+      const row = element("span", "capacity-line", message(key));
+      row.append(element("span", "count-badge", String(value))); summary.append(row);
     }
   }
 
