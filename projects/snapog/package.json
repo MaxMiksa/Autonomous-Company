@@ -17,7 +17,7 @@
     "staging:deploy": "wrangler deploy --env staging"
   },
   "dependencies": {
-    "hono": "^4.6.0",
+    "hono": "^5.0.3",
     "workers-og": "^0.0.27"
   },
   "devDependencies": {
